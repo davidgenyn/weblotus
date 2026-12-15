@@ -2,7 +2,7 @@
 
 Bedrijfssite van **Weblotus** (David Genyn): zichtbare websites, AI-automatisering, Google & e-marketing en onderhoud voor zelfstandigen en KMO's.
 
-> **Status:** de site is nog niet gelanceerd. De echte site staat op het geheime pad **https://weblotus.be/preview-x7k2/** (met `noindex`, niet vindbaar in Google). Het hoofddomein toont een placeholder.
+> **Status:** de site is nog niet gelanceerd. De echte site staat op het voorlopige pad **https://weblotus.be/preview-x7k2/** (met `noindex`, niet vindbaar in Google). Het hoofddomein toont een placeholder.
 
 ---
 
