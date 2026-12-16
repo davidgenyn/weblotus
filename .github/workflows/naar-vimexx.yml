@@ -24,7 +24,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          server-dir: domains/weblotus.be/public_html/
+          server-dir: public_html/
           exclude: |
             **/.git*
             **/.git*/**
