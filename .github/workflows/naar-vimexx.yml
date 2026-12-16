@@ -1,0 +1,35 @@
+# Stuurt de website naar Vimexx bij elke wijziging aan de site.
+# Nodig: drie secrets in de repo (Settings > Secrets and variables > Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+name: Website naar Vimexx
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'preview-x7k2/**'
+      - '.htaccess'
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Uploaden via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: domains/weblotus.be/public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            README.md
+            TARIEVEN.md
+            tarieven.gs
+            CNAME

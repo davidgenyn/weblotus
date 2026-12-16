@@ -1,0 +1,27 @@
+# Beveiligingsheaders voor weblotus.be
+# De server stuurt deze regels mee met elke pagina. Ze vertellen de browser
+# van de bezoeker wat hij met de site wel en niet mag doen.
+<IfModule mod_headers.c>
+  # Alleen nog via HTTPS openen (1 jaar onthouden)
+  Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Lijst van toegelaten bronnen. Al de rest weigert de browser.
+  #  - eigen site
+  #  - Cloudflare Turnstile (spamcontrole op de formulieren)
+  #  - n8n op de Dell via Tailscale Funnel (formulieren versturen)
+  #  - Google Apps Script (tarieven ophalen op de offertepagina)
+  # Wijzigt het n8n-adres of komt er een externe dienst bij, pas dan deze regel aan.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://lotusserver.tail8f5562.ts.net https://script.google.com https://script.googleusercontent.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
+  # De site niet in een kader van een andere site laden (clickjacking)
+  Header always set X-Frame-Options "DENY"
+
+  # Niet raden naar het bestandstype
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Bij een klik naar een andere site alleen het domein doorgeven
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Camera, microfoon en locatie uit; de site gebruikt ze niet
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
