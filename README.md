@@ -242,7 +242,7 @@ Alle pagina's moeten in **dezelfde map** (`preview-x7k2/`) staan, anders werken 
 | Vimexx | Domein, DNS, e-mail | Vimexx-klantaccount / DirectAdmin |
 | GitHub | Code en hosting (GitHub Pages) | davidgenyn |
 | Google Sheets + Apps Script | Prijzen, Offertes, Intake AI | lotusflow.contact@gmail.com |
-| Cloudflare Turnstile | Spamcontrole op de formulieren | Cloudflare-account (de geheime sleutel staat alleen in n8n, **nooit** hier) |
+| Cloudflare Turnstile | Spamcontrole op de formulieren | Cloudflare-account (de geheime sleutel staat alleen in n8n, **nooit** hier; geheime sleutel laatst vernieuwd op 15-12-2026) |
 | Tailscale Funnel | Publieke toegang tot de webhooks van n8n op de Dell | Tailscale (GitHub-login), machine `lotusserver` |
 | n8n | Workflows 6a en 6b | Op de Dell, Docker |
 | Anthropic | AI in de workflows | Anthropic Console (API-key alleen in n8n) |
