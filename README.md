@@ -340,9 +340,7 @@ Ga naar het tabblad **Actions**. Elke upload is een regel: een groen vinkje is g
 |---|---|
 | Dell | De formulieren (6a en 6b) draaien op de Dell. De Dell is bedoeld om te testen. Voor de lancering moeten de workflows naar een server die altijd aan staat. De prijzen op de site werken al zonder Dell. |
 | Privacypagina | `https://weblotus.be/privacy.html` is opgegeven bij Google (OAuth-app) maar moet nog gemaakt worden |
-| Lettertype | `offerte.html` vraagt `fonts/exo2-400.woff2` op, maar dat bestand staat niet in de repo (404) |
 | Lancering | Hoofddomein van de standaardpagina van Vimexx naar de echte site, en `noindex` weghalen |
-| Testen na de verhuis | Eén testbericht via het contactformulier en één via de prijsindicatie versturen; een mail naar en vanaf info@weblotus.be; nakijken dat `http://` doorstuurt naar `https://` |
 | IPv6 | Geen AAAA-record voor de website (zie punt 2). Nakijken of de webserver de site over IPv6 aanbiedt en dan beslissen. |
 | "vanaf" in de offertemail | Nakijken of de mail van 6b "vanaf" toont bij Basiswebsite en SEO/GEO |
 
@@ -381,19 +379,34 @@ De mailrecords (MX, SPF, DKIM, DMARC, `mail`, `pop`, `smtp`) zijn niet aangeraak
 | De prijzen verschijnen op de offertepagina | Ja |
 | Het Turnstile-vakje staat op de pagina | Ja |
 | https met geldig certificaat op weblotus.be | Ja |
+| Contactformulier en prijsindicatie echt verstuurd (getest door David, 16-12-2026) | Ja; de twee mails kwamen om 21:44 en 21:45 aan in de inbox van Gmail |
+| Mail naar en vanaf info@weblotus.be na de verhuis (getest door David, 16-12-2026) | Werkt; zie "Testmail in spam" hieronder |
+| `http://` stuurt door naar `https://` (getest door David, 16-12-2026) | Ja |
 
 ### Wat niet getest is (op 16-12-2026)
 
 | Test | Opmerking |
 |---|---|
-| Een formulier echt versturen | Staat bij de open punten (punt 12) |
-| Mail naar en vanaf info@weblotus.be na de verhuis | Staat bij de open punten |
-| `http://` stuurt door naar `https://` | Force SSL staat aan; de omleiding zelf is niet geopend |
 | Of de getoonde prijzen uit de Google Sheet komen of de ingebouwde standaardwaarden zijn | Niet nagekeken |
 
-### Bekende fout die blijft
+### Testmail in spam
 
-`fonts/exo2-400.woff2` geeft 404 op de pagina's. Dat was al zo vóór de verhuis (zie punt 12).
+Een testmail vanuit de webmail van info@weblotus.be naar Gmail (16-12-2026, 21:47) kwam in de spammap terecht. Die mail had als onderwerp "test", een lege inhoud en geen afzendernaam.
+
+| Controle bij Gmail | Resultaat |
+|---|---|
+| SPF | PASS |
+| DKIM | PASS |
+| DMARC | PASS |
+| Reden die Gmail gaf | "Dit bericht lijkt op berichten die in het verleden als spam zijn geïdentificeerd." |
+
+De instellingen van het domein zijn dus in orde; de reden was de inhoud van de mail. De mails van de formulieren (n8n, zelfde afzender) kwamen op 15-12 en 16-12-2026 alle vier in de inbox, ook met drie keer PASS. Een gewone mail met echte tekst vanuit de webmail is niet getest.
+
+### Lettertype Exo 2 (opgelost op 16-12-2026)
+
+De zes pagina's vroegen `fonts/exo2-400.woff2` op, maar dat bestand heeft nooit in de repo gestaan. Elke pagina gaf daardoor een fout (404). De browser toonde de titels al die tijd in het reservelettertype Segoe UI.
+
+De verwijzing (`@font-face`) is uit de zes pagina's gehaald. De site ziet er hetzelfde uit als voordien en de fout is weg. Wil je Exo 2 later toch gebruiken, zet dan het bestand in `preview-x7k2/fonts/` en plaats het blok `@font-face` terug.
 
 ### Terugdraaien naar GitHub Pages
 
