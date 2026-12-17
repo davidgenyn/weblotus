@@ -328,7 +328,7 @@ Ga naar het tabblad **Actions**. Elke upload is een regel: een groen vinkje is g
 | Google Sheets + Apps Script | Prijzen, Offertes, Intake AI | lotusflow.contact@gmail.com |
 | Cloudflare Turnstile | Spamcontrole op de formulieren | Cloudflare-account (de geheime sleutel staat alleen in n8n, **nooit** hier; geheime sleutel laatst vernieuwd op 15-12-2026); tweestapsverificatie aan sinds 16-12-2026 |
 | Tailscale Funnel | Publieke toegang tot de webhooks van n8n op de Dell | Tailscale (GitHub-login), machine `lotusserver` |
-| n8n | Workflows 6a en 6b | Op de Dell, Docker |
+| n8n | Workflows 6a en 6b | Op de Dell, Docker. Beheerscherm binnen het eigen netwerk op poort 5678; van buitenaf niet bereikbaar (getest op 17-12-2026: alleen de webhooks antwoorden) |
 | Anthropic | AI in de workflows | Anthropic Console (API-key alleen in n8n) |
 | Telegram | Meldingen | bot @davidgenyn_n8n_bot |
 
@@ -348,6 +348,8 @@ De reserves liggen op papier, buiten de computer.
 
 **Wat geen tweede stap heeft.** Mailprogramma's en n8n melden bij de mailbox aan via IMAP en SMTP, met alleen het wachtwoord. Daar bestaat geen code. De bescherming is een lang wachtwoord dat nergens anders gebruikt wordt. Hetzelfde geldt voor de FTP-accounts.
 
+**n8n: geen tweestapsverificatie.** Bewuste keuze, omdat het aanmeldscherm van n8n alleen binnen het eigen netwerk bereikbaar is. De bescherming is het wachtwoord van het n8n-account.
+
 ---
 
 ## 12. Open punten
@@ -358,6 +360,7 @@ De reserves liggen op papier, buiten de computer.
 | Privacypagina | `https://weblotus.be/privacy.html` is opgegeven bij Google (OAuth-app) maar moet nog gemaakt worden |
 | Lancering | Hoofddomein van de standaardpagina van Vimexx naar de echte site, en `noindex` weghalen |
 | DirectAdmin: API met wachtwoord | In DirectAdmin (Two-Step Authentication) staat "Allow API logins with the current User/password" nog aan. Programma's kunnen daardoor met alleen het wachtwoord opdrachten geven, zonder code. Uitzetten en daarna **Direct inloggen** en een upload vanuit GitHub testen; of Vimexx die toegang zelf gebruikt, is niet bekend. |
+| n8n bijwerken | n8n draait op versie 2.41.3 (nagekeken op 17-12-2026) en loopt achter binnen reeks 2.x. Bijwerken binnen 2.x en het versienummer vastzetten, zodat het niet ongewild naar versie 3 springt. |
 | IPv6 | Geen AAAA-record voor de website (zie punt 2). Nakijken of de webserver de site over IPv6 aanbiedt en dan beslissen. |
 | "vanaf" in de offertemail | Nakijken of de mail van 6b "vanaf" toont bij Basiswebsite en SEO/GEO |
 
