@@ -360,7 +360,7 @@ De reserves liggen op papier, buiten de computer.
 | Privacypagina | `https://weblotus.be/privacy.html` is opgegeven bij Google (OAuth-app) maar moet nog gemaakt worden |
 | Lancering | Hoofddomein van de standaardpagina van Vimexx naar de echte site, en `noindex` weghalen |
 | DirectAdmin: API met wachtwoord | In DirectAdmin (Two-Step Authentication) staat "Allow API logins with the current User/password" nog aan. Programma's kunnen daardoor met alleen het wachtwoord opdrachten geven, zonder code. Uitzetten en daarna **Direct inloggen** en een upload vanuit GitHub testen; of Vimexx die toegang zelf gebruikt, is niet bekend. |
-| n8n bijwerken | n8n draait op versie 2.41.3 (nagekeken op 17-12-2026) en loopt achter binnen reeks 2.x. Bijwerken binnen 2.x en het versienummer vastzetten, zodat het niet ongewild naar versie 3 springt. |
+| n8n bijwerken | n8n draait op versie 2.41.3 (nagekeken op 17-12-2026) en loopt achter binnen reeks 2.x. Bijwerken binnen 2.x en het versienummer vastzetten, zodat het niet ongewild naar versie 3 springt. De opzet van de server en de open punten staan in de repo `n8n-portfolio`, hoofdstuk "Server: n8n op de Dell". |
 | IPv6 | Geen AAAA-record voor de website (zie punt 2). Nakijken of de webserver de site over IPv6 aanbiedt en dan beslissen. |
 | "vanaf" in de offertemail | Nakijken of de mail van 6b "vanaf" toont bij Basiswebsite en SEO/GEO |
 
