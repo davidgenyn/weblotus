@@ -332,7 +332,21 @@ Ga naar het tabblad **Actions**. Elke upload is een regel: een groen vinkje is g
 | Anthropic | AI in de workflows | Anthropic Console (API-key alleen in n8n) |
 | Telegram | Meldingen | bot @davidgenyn_n8n_bot |
 
-**Tweestapsverificatie.** Bij Vimexx, GitHub en Cloudflare vraagt het aanmelden naast het wachtwoord een code van zes cijfers uit de authenticator-app op de gsm. De reserve voor als de gsm stuk of kwijt is, ligt op papier buiten de computer: de herstelcodes van GitHub, de noodcodes van Cloudflare, en voor Vimexx de QR-code van het instellen. Vimexx geeft zelf geen noodcodes; daarom is die QR-code bewaard. Bij Cloudflare staat ook de code per e-mail aan als reserve. De tweestapsverificatie van Vimexx geldt voor het klantenpaneel; of DirectAdmin en de mailbox er een eigen hebben, is op 17-12-2026 nog niet nagekeken.
+**Tweestapsverificatie.** Bij onderstaande aanmeldingen vraagt het aanmelden naast het wachtwoord een code van zes cijfers uit de authenticator-app op de gsm.
+
+| Aanmelding | Aan sinds | Reserve bij verlies van de gsm |
+|---|---|---|
+| GitHub | 16-12-2026 | Herstelcodes van GitHub |
+| Cloudflare | 16-12-2026 | Noodcodes van Cloudflare; ook de code per e-mail staat aan |
+| Vimexx-klantenpaneel | 16-12-2026 | De QR-code van het instellen (Vimexx geeft zelf geen noodcodes) |
+| DirectAdmin (`web0172.zxcs.be:2222`) | 17-12-2026 | De sleutel van het instellen en vijf noodcodes van DirectAdmin |
+| Webmail van info@weblotus.be | 17-12-2026 | Herstelcodes van de webmail |
+
+De reserves liggen op papier, buiten de computer.
+
+**Hoe DirectAdmin nu werkt.** De knop **Direct inloggen** in het Vimexx-klantenpaneel opent DirectAdmin zonder code (getest op 17-12-2026); het klantenpaneel zelf vraagt wel een code. De rechtstreekse aanmeldpagina van DirectAdmin, die voor iedereen op het internet bereikbaar is, vraagt een code. Aanmelden gebeurt daar met de naam van het hostingaccount, niet met een e-mailadres.
+
+**Wat geen tweede stap heeft.** Mailprogramma's en n8n melden bij de mailbox aan via IMAP en SMTP, met alleen het wachtwoord. Daar bestaat geen code. De bescherming is een lang wachtwoord dat nergens anders gebruikt wordt. Hetzelfde geldt voor de FTP-accounts.
 
 ---
 
@@ -343,6 +357,7 @@ Ga naar het tabblad **Actions**. Elke upload is een regel: een groen vinkje is g
 | Dell | De formulieren (6a en 6b) draaien op de Dell. De Dell is bedoeld om te testen. Voor de lancering moeten de workflows naar een server die altijd aan staat. De prijzen op de site werken al zonder Dell. |
 | Privacypagina | `https://weblotus.be/privacy.html` is opgegeven bij Google (OAuth-app) maar moet nog gemaakt worden |
 | Lancering | Hoofddomein van de standaardpagina van Vimexx naar de echte site, en `noindex` weghalen |
+| DirectAdmin: API met wachtwoord | In DirectAdmin (Two-Step Authentication) staat "Allow API logins with the current User/password" nog aan. Programma's kunnen daardoor met alleen het wachtwoord opdrachten geven, zonder code. Uitzetten en daarna **Direct inloggen** en een upload vanuit GitHub testen; of Vimexx die toegang zelf gebruikt, is niet bekend. |
 | IPv6 | Geen AAAA-record voor de website (zie punt 2). Nakijken of de webserver de site over IPv6 aanbiedt en dan beslissen. |
 | "vanaf" in de offertemail | Nakijken of de mail van 6b "vanaf" toont bij Basiswebsite en SEO/GEO |
 
