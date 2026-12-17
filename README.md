@@ -322,15 +322,17 @@ Ga naar het tabblad **Actions**. Elke upload is een regel: een groen vinkje is g
 
 | Dienst | Waarvoor | Account |
 |---|---|---|
-| Vimexx | Domein, DNS, e-mail en hosting van de website | Vimexx-klantaccount / DirectAdmin |
+| Vimexx | Domein, DNS, e-mail en hosting van de website | Vimexx-klantaccount / DirectAdmin; tweestapsverificatie op het klantenpaneel aan sinds 16-12-2026 |
 | Vimexx FTP | Upload van de site door GitHub | `github@weblotus.be`, apart account dat alleen in de map van weblotus.be kan (wachtwoord alleen in de secret `FTP_PASSWORD`) |
-| GitHub | Code (bron van de site) en de upload-workflow | davidgenyn |
+| GitHub | Code (bron van de site) en de upload-workflow | davidgenyn; tweestapsverificatie aan sinds 16-12-2026 |
 | Google Sheets + Apps Script | Prijzen, Offertes, Intake AI | lotusflow.contact@gmail.com |
-| Cloudflare Turnstile | Spamcontrole op de formulieren | Cloudflare-account (de geheime sleutel staat alleen in n8n, **nooit** hier; geheime sleutel laatst vernieuwd op 15-12-2026) |
+| Cloudflare Turnstile | Spamcontrole op de formulieren | Cloudflare-account (de geheime sleutel staat alleen in n8n, **nooit** hier; geheime sleutel laatst vernieuwd op 15-12-2026); tweestapsverificatie aan sinds 16-12-2026 |
 | Tailscale Funnel | Publieke toegang tot de webhooks van n8n op de Dell | Tailscale (GitHub-login), machine `lotusserver` |
 | n8n | Workflows 6a en 6b | Op de Dell, Docker |
 | Anthropic | AI in de workflows | Anthropic Console (API-key alleen in n8n) |
 | Telegram | Meldingen | bot @davidgenyn_n8n_bot |
+
+**Tweestapsverificatie.** Bij Vimexx, GitHub en Cloudflare vraagt het aanmelden naast het wachtwoord een code van zes cijfers uit de authenticator-app op de gsm. De reserve voor als de gsm stuk of kwijt is, ligt op papier buiten de computer: de herstelcodes van GitHub, de noodcodes van Cloudflare, en voor Vimexx de QR-code van het instellen. Vimexx geeft zelf geen noodcodes; daarom is die QR-code bewaard. Bij Cloudflare staat ook de code per e-mail aan als reserve. De tweestapsverificatie van Vimexx geldt voor het klantenpaneel; of DirectAdmin en de mailbox er een eigen hebben, is op 17-12-2026 nog niet nagekeken.
 
 ---
 
