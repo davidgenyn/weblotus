@@ -357,8 +357,8 @@ De reserves liggen op papier, buiten de computer.
 | Punt | Uitleg |
 |---|---|
 | Dell | De formulieren (6a en 6b) draaien op de Dell. De Dell is bedoeld om te testen. Voor de lancering moeten de workflows naar een server die altijd aan staat. De prijzen op de site werken al zonder Dell. |
-| Privacypagina | `https://weblotus.be/privacy.html` is opgegeven bij Google (OAuth-app) maar moet nog gemaakt worden |
-| Lancering | Hoofddomein van de standaardpagina van Vimexx naar de echte site, en `noindex` weghalen |
+| Privacypagina | `https://weblotus.be/privacy.html` is opgegeven bij Google (OAuth-app) maar moet nog gemaakt worden. Wacht op het ondernemingsnummer. Dat is voor later, voor onbepaalde duur. |
+| Lancering | Hoofddomein van de standaardpagina van Vimexx naar de echte site, en `noindex` weghalen. Wacht op het ondernemingsnummer. Dat is voor later, voor onbepaalde duur. |
 | DirectAdmin: API met wachtwoord | In DirectAdmin (Two-Step Authentication) staat "Allow API logins with the current User/password" nog aan. Programma's kunnen daardoor met alleen het wachtwoord opdrachten geven, zonder code. Uitzetten en daarna **Direct inloggen** en een upload vanuit GitHub testen; of Vimexx die toegang zelf gebruikt, is niet bekend. |
 | IPv6 | Geen AAAA-record voor de website (zie punt 2). Nakijken of de webserver de site over IPv6 aanbiedt en dan beslissen. |
 | "vanaf" in de offertemail | Nakijken of de mail van 6b "vanaf" toont bij Basiswebsite en SEO/GEO |
